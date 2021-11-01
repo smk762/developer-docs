@@ -34,7 +34,7 @@ Or this can be used to convert an ETH address from single to mixed case checksum
 #### Command (ETH single case address to mixed checksum)
 
 ```bash  
-curl --url "http://127.0.0.1:7783/" --data "{
+curl --url "http://127.0.0.1:7783" --data "{
   \"userpass\":\"$userpass\",
   \"method\":\"convertaddress\",
   \"coin\":\"ETH\",
@@ -58,7 +58,7 @@ curl --url "http://127.0.0.1:7783/" --data "{
 #### Command (BCH legacy to cash address)
 
 ```bash
-curl --url "http://127.0.0.1:7783/" --data "{
+curl --url "http://127.0.0.1:7783" --data "{
   \"userpass\":\"$userpass\",
   \"method\":\"convertaddress\",
   \"coin\":\"BCH\",
@@ -83,7 +83,7 @@ curl --url "http://127.0.0.1:7783/" --data "{
 #### Command (BCH cash address to legacy)
 
 ```bash
-curl --url "http://127.0.0.1:7783/" --data "{
+curl --url "http://127.0.0.1:7783" --data "{
   \"userpass\":\"$userpass\",
   \"method\":\"convertaddress\",
   \"coin\":\"BCH\",
@@ -107,7 +107,7 @@ curl --url "http://127.0.0.1:7783/" --data "{
 #### Command (Qtum wallet address to QRC20 contract address)
 
 ```bash
-curl --url "http://127.0.0.1:7783/" --data "{
+curl --url "http://127.0.0.1:7783" --data "{
   \"userpass\":\"$userpass\",
   \"method\":\"convertaddress\",
   \"coin\":\"QRC20\",
@@ -131,7 +131,7 @@ curl --url "http://127.0.0.1:7783/" --data "{
 #### Command (QRC20 contract address to Qtum wallet address)
 
 ```bash
-curl --url "http://127.0.0.1:7783/" --data "{
+curl --url "http://127.0.0.1:7783" --data "{
   \"userpass\":\"$userpass\",
   \"method\":\"convertaddress\",
   \"coin\":\"QRC20\",

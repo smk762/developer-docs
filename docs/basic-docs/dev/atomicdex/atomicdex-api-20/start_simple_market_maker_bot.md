@@ -52,9 +52,7 @@ The second config tells the bot to:
 #### Command
 
 ```bash
-curl --location --request POST 'http://127.0.0.1:7783' \
---header 'Content-Type: application/json' \
---data-raw "{
+curl --location --request POST "http://127.0.0.1:7783" --header "Content-Type: application/json" --data-raw "{
     \"userpass\": \"${userpass}\",
     \"mmrpc\": \"2.0\",
     \"method\": \"start_simple_market_maker_bot\",

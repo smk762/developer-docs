@@ -27,13 +27,12 @@ The `min_trading_vol` method returns the minimum required volume for buy/sell/se
 #### Command
 
 ```bash
-curl --url "http://127.0.0.1:7783" --data '
+curl --url "http://127.0.0.1:7783" --data "
 {
-  "userpass":\"$userpass\",
-  "method":"min_trading_vol",
-  "coin": "RICK"
-}
-'
+  \"userpass\":\"$userpass\",
+  \"method\":\"min_trading_vol\",
+  \"coin\": \"RICK\"
+}"
 ```
 
 <div style="margin-top: 0.5rem;">

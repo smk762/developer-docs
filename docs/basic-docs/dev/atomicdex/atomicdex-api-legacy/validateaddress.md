@@ -24,7 +24,7 @@ The `validateaddress` method checks if an input string is a valid address of the
 #### Command
 
 ```bash
-curl --url "http://127.0.0.1:7783/" --data "{
+curl --url "http://127.0.0.1:7783" --data "{
   \"userpass\":\"$userpass\",
   \"method\":\"validateaddress\",
   \"coin\":\"RICK\",
