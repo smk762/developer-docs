@@ -9,8 +9,8 @@ REPO = "KomodoPlatform"
 BRANCH = "master"
 
 SCRIPT_PATH = os.path.dirname(os.path.realpath(__file__))
-BASE_URL = f'https://raw.githubusercontent.com/{REPO}/developer-docs/{BRANCH}/docs/basic-docs/atomicdex'
-API_DOCS_PATH = f"{os.path.expanduser('~')}/GITHUB/KP/developer-docs/docs/basic-docs/atomicdex"
+BASE_URL = f'https://raw.githubusercontent.com/{REPO}/developer-docs/{BRANCH}/docs/basic-docs/master/atomicdex'
+API_DOCS_PATH = f"{os.path.expanduser('~')}/GITHUB/KP/developer-docs/docs/basic-docs/master/atomicdex"
 
 legacy_methods_files = ["atomicdex-api.md"]
 v2_methods_files = [

@@ -6,7 +6,7 @@ module.exports = {
     lastUpdated: 'Last Updated',
     nav: [{
         text: "Start Here",
-        link: "/basic-docs/start-here/introduction.html"
+        link: "/basic-docs/master/start-here/introduction.html"
       },
       {
         text: "KomodoPlatform.com",
@@ -14,17 +14,17 @@ module.exports = {
       }
     ],
     sidebar: {
-      "/basic-docs/": [{
+      "/basic-docs/master/": [{
           title: "Start Here",
           collapsable: true,
           children: [
-            ["/basic-docs/start-here/introduction.md", "Introduction"],
+            ["/basic-docs/master/start-here/introduction.md", "Introduction"],
             [
-              "/basic-docs/start-here/outline-for-new-developers.md",
+              "/basic-docs/master/start-here/outline-for-new-developers.md",
               "Outline for New Developers"
             ],
             [
-              "/basic-docs/start-here/cc-overview.md",
+              "/basic-docs/master/start-here/cc-overview.md",
               "Overview of CryptoConditions (Smart Contracts)"
             ]
           ]
@@ -34,19 +34,19 @@ module.exports = {
           collapsable: true,
           children: [
             [
-              "/basic-docs/installations/basic-instructions.md",
+              "/basic-docs/master/installations/basic-instructions.md",
               "Basic Installation Instructions"
             ],
             [
-              "/basic-docs/installations/creating-asset-chains.md",
+              "/basic-docs/master/installations/creating-asset-chains.md",
               "Asset Chain Creation"
             ],
             [
-              "/basic-docs/installations/common-runtime-parameters.md",
+              "/basic-docs/master/installations/common-runtime-parameters.md",
               "Basic Runtime Parameters"
             ],
             [
-              "/basic-docs/installations/asset-chain-parameters.md",
+              "/basic-docs/master/installations/asset-chain-parameters.md",
               "Runtime Tools for Asset Chains"
             ]
           ]
@@ -56,33 +56,33 @@ module.exports = {
           collapsable: true,
           children: [
             [
-              "/basic-docs/cryptoconditions/cryptoconditions-instructions.md",
+              "/basic-docs/master/cryptoconditions/cryptoconditions-instructions.md",
               "Instructions for CryptoConditions"
             ],
-            ["/basic-docs/cryptoconditions/cc-dice.md", "Channels"],
-            ["/basic-docs/cryptoconditions/cc-dice.md", "Dice"],
-            ["/basic-docs/cryptoconditions/cc-faucet.md", "Faucet"],
-            ["/basic-docs/cryptoconditions/cc-gateways.md", "Gateways"],
-            ["/basic-docs/cryptoconditions/cc-oracles.md", "Oracles"],
-            ["/basic-docs/cryptoconditions/cc-rewards.md", "Rewards"],
-            ["/basic-docs/cryptoconditions/cc-tokens.md", "Tokens"]
+            ["/basic-docs/master/cryptoconditions/cc-dice.md", "Channels"],
+            ["/basic-docs/master/cryptoconditions/cc-dice.md", "Dice"],
+            ["/basic-docs/master/cryptoconditions/cc-faucet.md", "Faucet"],
+            ["/basic-docs/master/cryptoconditions/cc-gateways.md", "Gateways"],
+            ["/basic-docs/master/cryptoconditions/cc-oracles.md", "Oracles"],
+            ["/basic-docs/master/cryptoconditions/cc-rewards.md", "Rewards"],
+            ["/basic-docs/master/cryptoconditions/cc-tokens.md", "Tokens"]
           ]
         },
         {
           title: "Essential RPC Calls",
           collapsable: true,
           children: [
-            ["/basic-docs/essential-rpc/address-index.md", "Address"],
-            ["/basic-docs/essential-rpc/blockchain.md", "Blockchain"],
-            ["/basic-docs/essential-rpc/control.md", "Control"],
-            ["/basic-docs/essential-rpc/disclosure.md", "Disclosure"],
-            ["/basic-docs/essential-rpc/generate.md", "Generate"],
-            ["/basic-docs/essential-rpc/mining.md", "Mining"],
-            ["/basic-docs/essential-rpc/jumblr.md", "Jumblr"],
-            ["/basic-docs/essential-rpc/network.md", "Network"],
-            ["/basic-docs/essential-rpc/rawtransactions.md", "Raw Transactions"],
-            ["/basic-docs/essential-rpc/util.md", "Util"],
-            ["/basic-docs/essential-rpc/wallet.md", "Wallet"]
+            ["/basic-docs/master/essential-rpc/address-index.md", "Address"],
+            ["/basic-docs/master/essential-rpc/blockchain.md", "Blockchain"],
+            ["/basic-docs/master/essential-rpc/control.md", "Control"],
+            ["/basic-docs/master/essential-rpc/disclosure.md", "Disclosure"],
+            ["/basic-docs/master/essential-rpc/generate.md", "Generate"],
+            ["/basic-docs/master/essential-rpc/mining.md", "Mining"],
+            ["/basic-docs/master/essential-rpc/jumblr.md", "Jumblr"],
+            ["/basic-docs/master/essential-rpc/network.md", "Network"],
+            ["/basic-docs/master/essential-rpc/rawtransactions.md", "Raw Transactions"],
+            ["/basic-docs/master/essential-rpc/util.md", "Util"],
+            ["/basic-docs/master/essential-rpc/wallet.md", "Wallet"]
           ]
         }
       ],
@@ -129,7 +129,7 @@ module.exports = {
           ]
         },
       ],
-      "/": ["", "/basic-docs/"]
+      "/": ["", "/basic-docs/master/"]
     }
   }
 };

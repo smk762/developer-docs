@@ -104,7 +104,7 @@ module.exports = {
       {
         text: "Start Here",
         link:
-          "/basic-docs/start-here/about-komodo-platform/about-komodo-platform.md",
+          "/basic-docs/master/start-here/about-komodo-platform/about-komodo-platform.md",
       },
       {
         text: "KomodoPlatform.com",
@@ -112,7 +112,7 @@ module.exports = {
       },
     ],
     sidebar: {
-      "/basic-docs/": sidebarImport,
+      "/basic-docs/master/": sidebarImport,
 
       // Repeat everything from above
       "/": sidebarImport,

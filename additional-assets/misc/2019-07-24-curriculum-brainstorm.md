@@ -55,7 +55,7 @@ Business persons would read through this section, answer any quiz material, and 
 
 This covers everything up to Step 14 of the Learning Path Outline. (Too long to restate here.)
 
-https://developers.komodoplatform.com/basic-docs/start-here/learning-launchpad/learning-path-outline.html#step-14-experiment-with-atomic-swaps
+https://developers.komodoplatform.com/basic-docs/master/start-here/learning-launchpad/learning-path-outline.html#step-14-experiment-with-atomic-swaps
 
 This outline covers everything for a Normal Developer
 
@@ -63,7 +63,7 @@ This outline covers everything for a Normal Developer
 
 This covers everything in the Advanced Developer material for the Antara Framework. (Up to Step 16)
 
-https://developers.komodoplatform.com/basic-docs/start-here/learning-launchpad/learning-path-outline.html#step-16-inspect-komodo-community-bounties
+https://developers.komodoplatform.com/basic-docs/master/start-here/learning-launchpad/learning-path-outline.html#step-16-inspect-komodo-community-bounties
 
 #### Options for Things We Can Create
 

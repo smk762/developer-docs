@@ -222,7 +222,7 @@ Multiple pairs of `"destpubtxid",amount` can be appended to the array to specify
 
 The `register` method allows a user to register an arbitrary `handle` (such as an online anonymous username) to the `pubkey` the user used to launch the Smart Chain.
 
-This method requires a valid `seed`, as provided from the [<b>keypair</b>](../../../basic-docs/antara/antara-api/dilithium.html#keypair) method.
+This method requires a valid `seed`, as provided from the [<b>keypair</b>](../../../basic-docs/master/antara/antara-api/dilithium.html#keypair) method.
 
 #### Arguments
 
@@ -417,7 +417,7 @@ d7af32325ae4252609149de37658e2eb5"]'
 
 **cclib spend 19 '["sendtxid", "scriptPubKey", "hexseed"]'**
 
-The `spend` method spends the coins recieved in the transaction of id `sendtxid` to a [scriptPubkey](../../../basic-docs/antara/antara-api/musig.html#calcmsg) using the supplied seed.
+The `spend` method spends the coins recieved in the transaction of id `sendtxid` to a [scriptPubkey](../../../basic-docs/master/antara/antara-api/musig.html#calcmsg) using the supplied seed.
 
 <!-- Sidd: There was a link above to a musig.html#scriptpubkey section that does exist. I removed it, as I don't know what that's about. -->
 
@@ -426,7 +426,7 @@ The `spend` method spends the coins recieved in the transaction of id `sendtxid`
 | Name         | Type     | Description                                                                                 |
 | ------------ | -------- | ------------------------------------------------------------------------------------------- |
 | sendtxid     | (string) | the id of the transaction that sent coins to the handle associated with the seed supplied |
-| scriptPubKey | (string) | the [scriptPubkey](../../../basic-docs/antara/antara-api/musig.html#calcmsg) to which the coins are to be spent            |
+| scriptPubKey | (string) | the [scriptPubkey](../../../basic-docs/master/antara/antara-api/musig.html#calcmsg) to which the coins are to be spent            |
 | hexseed      | (string) | the seed used to register the handle which holds the funds                                |
 
 #### Response

@@ -50,16 +50,16 @@
 #             prevLineStartsWith = currLine[0]
 
 #import os
-# for filename in os.listdir('../docs/basic-docs/customconsensus/'):
+# for filename in os.listdir('../docs/basic-docs/master/customconsensus/'):
 #    array = filename.split('-')
 #    if array[0] == "cc":
-#        os.rename("../docs/basic-docs/customconsensus/"+filename,
-#                  "../docs/basic-docs/customconsensus/" + array[1])
+#        os.rename("../docs/basic-docs/master/customconsensus/"+filename,
+#                  "../docs/basic-docs/master/customconsensus/" + array[1])
 
 import os
 
-for filename in os.listdir('../docs/basic-docs/komodo-api/'):
-    with open('../docs/basic-docs/komodo-api/'+filename, "r") as f, open("./out/"+filename, 'w+') as g:
+for filename in os.listdir('../docs/basic-docs/master/komodo-api/'):
+    with open('../docs/basic-docs/master/komodo-api/'+filename, "r") as f, open("./out/"+filename, 'w+') as g:
         for currLine in f:
             if currLine.startswith("#"):
                 g.write(currLine.rstrip(":\n")+"\n")
