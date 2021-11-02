@@ -325,5 +325,6 @@ let atomicDEXsidebar = {
         ]
       ]
     }
+  ]
 };
 module.exports = atomicDEXsidebar;

@@ -1,6 +1,6 @@
 require("dotenv").config();
-var redirectAliases = require("./public/_redirects.js");
-var sidebarImport = require("./sidebar.js");
+var redirectAliases = require("./public/_redirects-dev.js");
+var sidebarImport = require("./sidebar-dev.js");
 var algoliaSecret = require("./algolia-secret.js");
 
 const autometa_options = {
@@ -104,7 +104,7 @@ module.exports = {
       {
         text: "Start Here",
         link:
-          "/basic-docs/master/start-here/about-komodo-platform/about-komodo-platform.md",
+          "/basic-docs/dev/start-here/about-komodo-platform/about-komodo-platform.md",
       },
       {
         text: "KomodoPlatform.com",
@@ -112,7 +112,7 @@ module.exports = {
       },
     ],
     sidebar: {
-      "/basic-docs/master/": sidebarImport,
+      "/basic-docs/dev/": sidebarImport,
 
       // Repeat everything from above
       "/": sidebarImport,

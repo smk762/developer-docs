@@ -2,7 +2,8 @@
 import os
 import sys
 import json
-import urllib.request
+import requests
+
 
 userpass="userpass"
 REPO = "KomodoPlatform"
@@ -15,6 +16,8 @@ API_DOCS_PATH = f"{os.path.expanduser('~')}/GITHUB/KP/developer-docs/docs/basic-
 BRANCHES = ["master", "dev"]
 API_FOLDERS = ["atomicdex-api-legacy", "atomicdex-api-20"]
 
+IGNORE_FILES = ["rational_number_note.md"]
+
 DOCS_FOLDERS = [
 	f"{os.path.expanduser('~')}/GITHUB/KP/developer-docs/docs/basic-docs/master/atomicdex/atomicdex-api-legacy",
 	f"{os.path.expanduser('~')}/GITHUB/KP/developer-docs/docs/basic-docs/master/atomicdex/atomicdex-api-20",
@@ -22,7 +25,13 @@ DOCS_FOLDERS = [
 	f"{os.path.expanduser('~')}/GITHUB/KP/developer-docs/docs/basic-docs/dev/atomicdex/atomicdex-api-20"
 ]
 
+MM2_IP = 'http://127.0.0.1:7783'
 
+def mm2_proxy(params):
+  print(json.dumps(params))
+  r = requests.post(MM2_IP, json.dumps(params))
+  print(r.json())
+  return r
 
 def cleanup_json(json_bits):
 	return json_bits.replace(
@@ -37,6 +46,8 @@ def cleanup_json(json_bits):
 			"'$userpass'", "'userpass'"
 			).replace(
 			"$userpass", "userpass"
+			).replace(
+			"${userpass}", "userpass"			
 			).replace(
 			"logevents=1txindex=1addressindex=1", ""
 			).replace(
@@ -87,10 +98,8 @@ def cleanup_json(json_bits):
 			
 
 
-
-
-
 files_lists = {}
+methods_list = []
 for branch in BRANCHES:
 	for api_folder in API_FOLDERS:
 		folder = f"{os.path.expanduser('~')}/GITHUB/KP/developer-docs/docs/basic-docs/{branch}/atomicdex/{api_folder}"
@@ -102,7 +111,8 @@ for branch in BRANCHES:
 		methods = os.listdir(folder)
 
 		for method in methods:
-			if method.find(".md") > -1:
+			if method.find(".md") > -1 and method not in IGNORE_FILES:
+				methods_list.append(method.find(".md"))
 				files_lists[f"{branch}-{api_folder}"].update({
 					method.replace(".md", ""): {
 						"commands": [],
@@ -229,7 +239,42 @@ for branch in BRANCHES:
 
 
 
-print(json.dumps(files_lists))
-print("Great Success!")
+# print(json.dumps(files_lists))
+# print("Great Success!")
+x = 0
+y = 0
+
+# Enable first
+for branch_folder in files_lists:
+	if 'batch_requests' in files_lists[branch_folder]:
+		for i in range(len(files_lists[branch_folder]['batch_requests']["commands"])):
+			command = files_lists[branch_folder]['batch_requests']["commands"][i]	
+			mm2_proxy(command)
+		
+
+processed_methods = []
+for branch_folder in files_lists:
+	for method in files_lists[branch_folder]:
+
+		if len(files_lists[branch_folder][method]["commands"]) == len(files_lists[branch_folder][method]["responses"]):
+			x += 1
+			for i in range(len(files_lists[branch_folder][method]["commands"])):
+				command = files_lists[branch_folder][method]["commands"][i]	
+				mm2_proxy(command)
+				response = files_lists[branch_folder][method]["responses"][i]
+			processed_methods.append(method)
+
+		else:
+			y += 1
+			print(f"method '{method}' has {len(files_lists[branch_folder][method]['commands'])} commands and {len(files_lists[branch_folder][method]['responses'])} responses")
+			#for i in range(len(files_lists[branch_folder][method]["commands"])):
+				# print(f">>>>> {files_lists[branch_folder][method]['commands'][i]}")
+			#for i in range(len(files_lists[branch_folder][method]["responses"])):
+				# print(f"<<<<< {files_lists[branch_folder][method]['responses'][i]}")
+			print()
+
+
+print(f"{x} methods have matching responses")
+print(f"{y} methods have mismatching responses")
 
 sys.exit()

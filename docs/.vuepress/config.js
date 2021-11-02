@@ -85,7 +85,7 @@ module.exports = {
    */
   ],
   title: "Komodo Documentation",
-  base: "/",
+  base: "/developer-docs/",
   description: "Documentation for developers building on Komodo",
   themeConfig: {
     repo: "komodoplatform/developer-docs",

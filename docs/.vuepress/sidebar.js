@@ -321,10 +321,7 @@ var sidebar = [
         children: [
           ["/basic-docs/master/antara/antara-api/assets.md", "Assets"],
           ["/basic-docs/master/antara/antara-api/channels.md", "Channels"],
-          /*           [
-                                   "/basic-docs/master/antara/antara-api/dice.md", 
-                                   "Dice"
-                               ], */
+          // ["/basic-docs/master/antara/antara-api/dice.md", "Dice"],
           ["/basic-docs/master/antara/antara-api/dilithium.md", "Dilithium"],
           ["/basic-docs/master/antara/antara-api/faucet.md", "Faucet"],
           // ["/basic-docs/master/antara/antara-api/gaming.md", "Gaming SDK"],
