@@ -1,7 +1,8 @@
 # get\_staking\_info
 
 
-The `get_staking_info` method returns information about your node's staking of QTUM (or tQTUM for testing - test tokens avalable at http://testnet-faucet.qtum.info/). This functionality will be expanded to more coins in future.
+The `get_staking_info` method returns information about your node's staking. Currently QTUM and tQTUM (test tokens avalable at http://testnet-faucet.qtum.info/) have been integrated, but this functionality will be expanded to more coins in future.
+
 
 ### Arguments
 

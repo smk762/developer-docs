@@ -1,7 +1,7 @@
 # remove\_delegation
 
 
-The `remove_delegation` method initiates your node's staking of QTUM (or tQTUM for testing - test tokens avalable at http://testnet-faucet.qtum.info/). This functionality will be expanded to more coins in future.
+The `remove_delegation` method stops your node's staking of a compatible coin. Currently QTUM and tQTUM (test tokens avalable at http://testnet-faucet.qtum.info/) have been integrated, but this functionality will be expanded to more coins in future.
 
 Note: After running `remove_delegation`, you will need to broadcast the returned hex via [`sendrawtransaction`](../atomicdex-api-legacy/sendrawtransaction.html) to complete the process.
 
