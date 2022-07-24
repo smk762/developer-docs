@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>best_orders | Komodo Documentation</title>
+    <meta name="generator" content="VuePress 1.8.2">
+    <link rel="icon" href="/KMD_Mark_Black.png">
+    <meta name="description" content="The best_orders method returns the best priced trades available on the orderbook. There are two options for the request, either volume or number.
+If request is made by volume, the returned results will show the best prices for trades that can fill the requested volume.
+If request is made by number, the returned results will show a list of the best prices, number pairs long (e.g. top 5 best priced orders).">
+    <meta name="twitter:title" content="best_orders">
+    <meta name="twitter:description" content="The best_orders method returns the best priced trades available on the orderbook. There are two options for the request, either volume or number.
+If request is made by volume, the returned results will show the best prices for trades that can fill the requested volume.
+If request is made by number, the returned results will show a list of the best prices, number pairs long (e.g. top 5 best priced orders).">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://developers.komodoplatform.com/basic-docs/atomicdex-api-20-dev/best_orders.html">
+    <meta name="twitter:site" content="@komodoplatform">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="best_orders">
+    <meta property="og:description" content="The best_orders method returns the best priced trades available on the orderbook. There are two options for the request, either volume or number.
+If request is made by volume, the returned results will show the best prices for trades that can fill the requested volume.
+If request is made by number, the returned results will show a list of the best prices, number pairs long (e.g. top 5 best priced orders).">
+    <meta property="og:url" content="https://developers.komodoplatform.com/basic-docs/atomicdex-api-20-dev/best_orders.html">
+    <meta property="og:site_name" content="Komodo Documentation">
+    <meta itemprop="name" content="best_orders">
+    <meta itemprop="description" content="The best_orders method returns the best priced trades available on the orderbook. There are two options for the request, either volume or number.
+If request is made by volume, the returned results will show the best prices for trades that can fill the requested volume.
+If request is made by number, the returned results will show a list of the best prices, number pairs long (e.g. top 5 best priced orders).">
+    <meta name="twitter:image" content="https://developers.komodoplatform.com/start-here-pics/Dev_Docs_Introduction_small.png">
+    <link rel="preload" href="/assets/css/0.styles.681f68ed.css" as="style"><link rel="preload" href="/assets/js/app.af0e840f.js" as="script"><link rel="preload" href="/assets/js/5.ec6def26.js" as="script"><link rel="preload" href="/assets/js/4.b343a309.js" as="script"><link rel="preload" href="/assets/js/67.ab513956.js" as="script"><link rel="preload" href="/assets/js/6.c361e0ae.js" as="script"><link rel="prefetch" href="/assets/js/10.5dca1dae.js"><link rel="prefetch" href="/assets/js/100.df82291e.js"><link rel="prefetch" href="/assets/js/101.33dfe336.js"><link rel="prefetch" href="/assets/js/102.64d29642.js"><link rel="prefetch" href="/assets/js/103.c74963cf.js"><link rel="prefetch" href="/assets/js/104.864451dd.js"><link rel="prefetch" href="/assets/js/105.7317dd42.js"><link rel="prefetch" href="/assets/js/106.3e6cced4.js"><link rel="prefetch" href="/assets/js/107.4d6cc89c.js"><link rel="prefetch" href="/assets/js/108.366ee561.js"><link rel="prefetch" href="/assets/js/109.0dea1cca.js"><link rel="prefetch" href="/assets/js/11.94e9b523.js"><link rel="prefetch" href="/assets/js/110.972d6ad1.js"><link rel="prefetch" href="/assets/js/111.4c500b76.js"><link rel="prefetch" href="/assets/js/112.8c744eb7.js"><link rel="prefetch" href="/assets/js/113.41c832dd.js"><link rel="prefetch" href="/assets/js/114.c1c01f49.js"><link rel="prefetch" href="/assets/js/115.770f3f46.js"><link rel="prefetch" href="/assets/js/116.f1478d93.js"><link rel="prefetch" href="/assets/js/117.964bcd68.js"><link rel="prefetch" href="/assets/js/118.820b459b.js"><link rel="prefetch" href="/assets/js/119.dd67d64f.js"><link rel="prefetch" href="/assets/js/12.e93be88e.js"><link rel="prefetch" href="/assets/js/120.9657a1d3.js"><link rel="prefetch" href="/assets/js/121.1b812461.js"><link rel="prefetch" href="/assets/js/122.7c0a0c40.js"><link rel="prefetch" href="/assets/js/123.135a6780.js"><link rel="prefetch" href="/assets/js/124.56579a35.js"><link rel="prefetch" href="/assets/js/125.9fd29bbc.js"><link rel="prefetch" href="/assets/js/126.cb617bee.js"><link rel="prefetch" href="/assets/js/127.ae3c3dca.js"><link rel="prefetch" href="/assets/js/128.f34282f2.js"><link rel="prefetch" href="/assets/js/129.e625843d.js"><link rel="prefetch" href="/assets/js/13.0a43057f.js"><link rel="prefetch" href="/assets/js/130.7622ca64.js"><link rel="prefetch" href="/assets/js/131.90ec1ef7.js"><link rel="prefetch" href="/assets/js/132.39e304e1.js"><link rel="prefetch" href="/assets/js/133.e6b21c87.js"><link rel="prefetch" href="/assets/js/134.d9c5a8cc.js"><link rel="prefetch" href="/assets/js/135.1fbee579.js"><link rel="prefetch" href="/assets/js/136.57ff9b13.js"><link rel="prefetch" href="/assets/js/137.2f0ea9d4.js"><link rel="prefetch" href="/assets/js/138.a791da3d.js"><link rel="prefetch" href="/assets/js/139.b9da9c4d.js"><link rel="prefetch" href="/assets/js/14.69cfaef3.js"><link rel="prefetch" href="/assets/js/140.321a6145.js"><link rel="prefetch" href="/assets/js/141.a88b808d.js"><link rel="prefetch" href="/assets/js/142.409118d1.js"><link rel="prefetch" href="/assets/js/143.860fac9c.js"><link rel="prefetch" href="/assets/js/144.0a3dd6cb.js"><link rel="prefetch" href="/assets/js/145.123b3a32.js"><link rel="prefetch" href="/assets/js/146.a4e8e1ae.js"><link rel="prefetch" href="/assets/js/147.cd524c35.js"><link rel="prefetch" href="/assets/js/148.7b34284a.js"><link rel="prefetch" href="/assets/js/149.e7da5819.js"><link rel="prefetch" href="/assets/js/15.ad1d92bb.js"><link rel="prefetch" href="/assets/js/150.8bcb737b.js"><link rel="prefetch" href="/assets/js/151.4ce9e489.js"><link rel="prefetch" href="/assets/js/152.0196bdd6.js"><link rel="prefetch" href="/assets/js/153.da2eaeaa.js"><link rel="prefetch" href="/assets/js/154.9a5d85db.js"><link rel="prefetch" href="/assets/js/155.4d7ce44b.js"><link rel="prefetch" href="/assets/js/156.b28c56eb.js"><link rel="prefetch" href="/assets/js/157.677ead88.js"><link rel="prefetch" href="/assets/js/158.232eee34.js"><link rel="prefetch" href="/assets/js/159.47ef1dbb.js"><link rel="prefetch" href="/assets/js/16.50c838f3.js"><link rel="prefetch" href="/assets/js/160.9af98a5e.js"><link rel="prefetch" href="/assets/js/161.2eda0747.js"><link rel="prefetch" href="/assets/js/162.93ef3725.js"><link rel="prefetch" href="/assets/js/163.3f1c2b56.js"><link rel="prefetch" href="/assets/js/164.ec9c7e8f.js"><link rel="prefetch" href="/assets/js/165.e93513d5.js"><link rel="prefetch" href="/assets/js/166.e99c3bf7.js"><link rel="prefetch" href="/assets/js/167.0f9a6c07.js"><link rel="prefetch" href="/assets/js/168.9255e7bc.js"><link rel="prefetch" href="/assets/js/169.dd59fa3e.js"><link rel="prefetch" href="/assets/js/17.9fd3b60b.js"><link rel="prefetch" href="/assets/js/170.57d289b2.js"><link rel="prefetch" href="/assets/js/171.23168aa1.js"><link rel="prefetch" href="/assets/js/172.3925abf5.js"><link rel="prefetch" href="/assets/js/173.ef919fbf.js"><link rel="prefetch" href="/assets/js/174.9f41857c.js"><link rel="prefetch" href="/assets/js/175.6a26b47f.js"><link rel="prefetch" href="/assets/js/176.03ff6162.js"><link rel="prefetch" href="/assets/js/177.d074cd85.js"><link rel="prefetch" href="/assets/js/178.86af9521.js"><link rel="prefetch" href="/assets/js/179.a1fe0be8.js"><link rel="prefetch" href="/assets/js/18.fe1d11dd.js"><link rel="prefetch" href="/assets/js/180.8c8f0941.js"><link rel="prefetch" href="/assets/js/181.b8452cd3.js"><link rel="prefetch" href="/assets/js/182.c6c3edc8.js"><link rel="prefetch" href="/assets/js/183.183c4185.js"><link rel="prefetch" href="/assets/js/184.67a38ed8.js"><link rel="prefetch" href="/assets/js/185.bfc2f960.js"><link rel="prefetch" href="/assets/js/186.66a713e6.js"><link rel="prefetch" href="/assets/js/187.83c5374b.js"><link rel="prefetch" href="/assets/js/188.dabc2b4f.js"><link rel="prefetch" href="/assets/js/189.bb9f74e2.js"><link rel="prefetch" href="/assets/js/19.fede3573.js"><link rel="prefetch" href="/assets/js/190.e627a3c9.js"><link rel="prefetch" href="/assets/js/191.4cca67c1.js"><link rel="prefetch" href="/assets/js/192.1052f187.js"><link rel="prefetch" href="/assets/js/193.e5bd9358.js"><link rel="prefetch" href="/assets/js/194.8d318aad.js"><link rel="prefetch" href="/assets/js/195.7ae1d065.js"><link rel="prefetch" href="/assets/js/196.5c1d8dfb.js"><link rel="prefetch" href="/assets/js/197.33ba8f87.js"><link rel="prefetch" href="/assets/js/198.b03edac4.js"><link rel="prefetch" href="/assets/js/199.2d148886.js"><link rel="prefetch" href="/assets/js/20.4fbb3e43.js"><link rel="prefetch" href="/assets/js/200.2e41f0ff.js"><link rel="prefetch" href="/assets/js/201.8eefcda3.js"><link rel="prefetch" href="/assets/js/202.1a80b852.js"><link rel="prefetch" href="/assets/js/203.c32719ee.js"><link rel="prefetch" href="/assets/js/204.717195dd.js"><link rel="prefetch" href="/assets/js/205.73d37ec4.js"><link rel="prefetch" href="/assets/js/206.699494e1.js"><link rel="prefetch" href="/assets/js/207.0107ff1c.js"><link rel="prefetch" href="/assets/js/208.96f34d80.js"><link rel="prefetch" href="/assets/js/209.ba68283e.js"><link rel="prefetch" href="/assets/js/21.76b2d922.js"><link rel="prefetch" href="/assets/js/210.8cc1ade3.js"><link rel="prefetch" href="/assets/js/211.c6609115.js"><link rel="prefetch" href="/assets/js/212.7b57cac9.js"><link rel="prefetch" href="/assets/js/213.093f7497.js"><link rel="prefetch" href="/assets/js/214.4756600e.js"><link rel="prefetch" href="/assets/js/215.68ba4bb5.js"><link rel="prefetch" href="/assets/js/216.2aaf02b5.js"><link rel="prefetch" href="/assets/js/217.5c972470.js"><link rel="prefetch" href="/assets/js/218.ea1ea587.js"><link rel="prefetch" href="/assets/js/219.30fea3a4.js"><link rel="prefetch" href="/assets/js/22.222d8779.js"><link rel="prefetch" href="/assets/js/220.679ead6c.js"><link rel="prefetch" href="/assets/js/221.5dedd676.js"><link rel="prefetch" href="/assets/js/222.901e8672.js"><link rel="prefetch" href="/assets/js/223.df2af0e4.js"><link rel="prefetch" href="/assets/js/23.900632f8.js"><link rel="prefetch" href="/assets/js/24.7ec8f1ae.js"><link rel="prefetch" href="/assets/js/25.2b9b295e.js"><link rel="prefetch" href="/assets/js/26.953e2b60.js"><link rel="prefetch" href="/assets/js/27.4b53ee77.js"><link rel="prefetch" href="/assets/js/28.ebbfce3b.js"><link rel="prefetch" href="/assets/js/29.4fac04db.js"><link rel="prefetch" href="/assets/js/30.a0bf6b1d.js"><link rel="prefetch" href="/assets/js/31.568a58e8.js"><link rel="prefetch" href="/assets/js/32.1c2f2964.js"><link rel="prefetch" href="/assets/js/33.c41c903e.js"><link rel="prefetch" href="/assets/js/34.6be67fbb.js"><link rel="prefetch" href="/assets/js/35.69329269.js"><link rel="prefetch" href="/assets/js/36.5225f03c.js"><link rel="prefetch" href="/assets/js/37.21ad690b.js"><link rel="prefetch" href="/assets/js/38.9aa53802.js"><link rel="prefetch" href="/assets/js/39.c8b8db2b.js"><link rel="prefetch" href="/assets/js/40.c89cefbb.js"><link rel="prefetch" href="/assets/js/41.8c6edb9f.js"><link rel="prefetch" href="/assets/js/42.9d1ce5b0.js"><link rel="prefetch" href="/assets/js/43.0bed90a5.js"><link rel="prefetch" href="/assets/js/44.6480115b.js"><link rel="prefetch" href="/assets/js/45.81cd35b8.js"><link rel="prefetch" href="/assets/js/46.e97e650d.js"><link rel="prefetch" href="/assets/js/47.58054260.js"><link rel="prefetch" href="/assets/js/48.6ef4b50c.js"><link rel="prefetch" href="/assets/js/49.37098bf5.js"><link rel="prefetch" href="/assets/js/50.dabe2fe8.js"><link rel="prefetch" href="/assets/js/51.59394c01.js"><link rel="prefetch" href="/assets/js/52.0d895d56.js"><link rel="prefetch" href="/assets/js/53.beb67ccb.js"><link rel="prefetch" href="/assets/js/54.b01bbdc4.js"><link rel="prefetch" href="/assets/js/55.f04575ea.js"><link rel="prefetch" href="/assets/js/56.d6ff02c1.js"><link rel="prefetch" href="/assets/js/57.6f9a4a8f.js"><link rel="prefetch" href="/assets/js/58.33aa0941.js"><link rel="prefetch" href="/assets/js/59.5e06677c.js"><link rel="prefetch" href="/assets/js/60.79b5b1f0.js"><link rel="prefetch" href="/assets/js/61.aaaa4907.js"><link rel="prefetch" href="/assets/js/62.3cbbc8c9.js"><link rel="prefetch" href="/assets/js/63.d1181e8f.js"><link rel="prefetch" href="/assets/js/64.2ecf8136.js"><link rel="prefetch" href="/assets/js/65.94fcc53c.js"><link rel="prefetch" href="/assets/js/66.5653c9eb.js"><link rel="prefetch" href="/assets/js/68.dabd7ba8.js"><link rel="prefetch" href="/assets/js/69.6649add7.js"><link rel="prefetch" href="/assets/js/7.004745c0.js"><link rel="prefetch" href="/assets/js/70.ed218e81.js"><link rel="prefetch" href="/assets/js/71.bbb11a7e.js"><link rel="prefetch" href="/assets/js/72.d0269631.js"><link rel="prefetch" href="/assets/js/73.1d7d4b6b.js"><link rel="prefetch" href="/assets/js/74.0383974a.js"><link rel="prefetch" href="/assets/js/75.b3c7cb31.js"><link rel="prefetch" href="/assets/js/76.98e1ce32.js"><link rel="prefetch" href="/assets/js/77.a6541eb3.js"><link rel="prefetch" href="/assets/js/78.b8ac7f18.js"><link rel="prefetch" href="/assets/js/79.6433212d.js"><link rel="prefetch" href="/assets/js/8.571ab338.js"><link rel="prefetch" href="/assets/js/80.e2d9454e.js"><link rel="prefetch" href="/assets/js/81.fbc88b97.js"><link rel="prefetch" href="/assets/js/82.83c07177.js"><link rel="prefetch" href="/assets/js/83.964ae442.js"><link rel="prefetch" href="/assets/js/84.af141a4b.js"><link rel="prefetch" href="/assets/js/85.58c4eb04.js"><link rel="prefetch" href="/assets/js/86.722b4fd0.js"><link rel="prefetch" href="/assets/js/87.4ebe91b4.js"><link rel="prefetch" href="/assets/js/88.17dca9b3.js"><link rel="prefetch" href="/assets/js/89.87048213.js"><link rel="prefetch" href="/assets/js/9.79712454.js"><link rel="prefetch" href="/assets/js/90.cf9489be.js"><link rel="prefetch" href="/assets/js/91.116ba108.js"><link rel="prefetch" href="/assets/js/92.f9c9916c.js"><link rel="prefetch" href="/assets/js/93.71000e12.js"><link rel="prefetch" href="/assets/js/94.bd98c322.js"><link rel="prefetch" href="/assets/js/95.ea3bb8c0.js"><link rel="prefetch" href="/assets/js/96.e72b708f.js"><link rel="prefetch" href="/assets/js/97.c3826b98.js"><link rel="prefetch" href="/assets/js/98.27818328.js"><link rel="prefetch" href="/assets/js/99.e75daaf9.js"><link rel="prefetch" href="/assets/js/vendors~cookielaw.00e69fb2.js"><link rel="prefetch" href="/assets/js/vendors~docsearch.eb9786b7.js">
+    <link rel="stylesheet" href="/assets/css/0.styles.681f68ed.css">
+  </head>
+  <body>
+    <div id="app" data-server-rendered="true"><div class="theme-container"><header class="navbar"><div class="sidebar-button"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" viewBox="0 0 448 512" class="icon"><path fill="currentColor" d="M436 124H12c-6.627 0-12-5.373-12-12V80c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12zm0 160H12c-6.627 0-12-5.373-12-12v-32c0-6.627 5.373-12 12-12h424c6.627 0 12 5.373 12 12v32c0 6.627-5.373 12-12 12z"></path></svg></div> <a href="/" class="home-link router-link-active"><img src="/KMD_Horiz_White.svg" alt="Komodo Documentation" class="logo"></a> <div class="links"><div class="search-box"><input aria-label="Search" autocomplete="off" spellcheck="false" value=""> <!----></div> <nav class="nav-links can-hide"><div class="nav-item"><a href="/basic-docs/start-here/about-komodo-platform/about-komodo-platform.html" class="nav-link">
+  Start Here
+</a></div><div class="nav-item"><a href="/basic-docs/smart-chains/introduction-to-smart-chain-documentation.html" class="nav-link">
+  Smart Chain Essentials
+</a></div><div class="nav-item"><a href="/basic-docs/antara/introduction-to-antara.html" class="nav-link">
+  Antara Framework
+</a></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="AtomicDEX" class="dropdown-title"><span class="title">AtomicDEX</span> <span class="arrow down"></span></button> <button type="button" aria-label="AtomicDEX" class="mobile-dropdown-title"><span class="title">AtomicDEX</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/basic-docs/atomicdex/introduction-to-atomicdex.html" class="nav-link">
+  Docs
+</a></li><li class="dropdown-item"><!----> <a href="/basic-docs/atomicdex-api-legacy/rational_number_note.html" class="nav-link">
+  API (Legacy)
+</a></li><li class="dropdown-item"><!----> <a href="/basic-docs/atomicdex-api-20/" class="nav-link">
+  API 2.0 (Master)
+</a></li><li class="dropdown-item"><!----> <a href="/basic-docs/atomicdex-api-20-dev/" class="nav-link router-link-active">
+  API 2.0 (Dev)
+</a></li></ul></div></div><div class="nav-item"><a href="https://komodoplatform.com" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  KomodoPlatform.com
+  <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></div> <a href="https://github.com/komodoplatform/developer-docs" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Github
+    <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></nav></div></header> <div class="sidebar-mask"></div> <aside class="sidebar"><nav class="nav-links"><div class="nav-item"><a href="/basic-docs/start-here/about-komodo-platform/about-komodo-platform.html" class="nav-link">
+  Start Here
+</a></div><div class="nav-item"><a href="/basic-docs/smart-chains/introduction-to-smart-chain-documentation.html" class="nav-link">
+  Smart Chain Essentials
+</a></div><div class="nav-item"><a href="/basic-docs/antara/introduction-to-antara.html" class="nav-link">
+  Antara Framework
+</a></div><div class="nav-item"><div class="dropdown-wrapper"><button type="button" aria-label="AtomicDEX" class="dropdown-title"><span class="title">AtomicDEX</span> <span class="arrow down"></span></button> <button type="button" aria-label="AtomicDEX" class="mobile-dropdown-title"><span class="title">AtomicDEX</span> <span class="arrow right"></span></button> <ul class="nav-dropdown" style="display:none;"><li class="dropdown-item"><!----> <a href="/basic-docs/atomicdex/introduction-to-atomicdex.html" class="nav-link">
+  Docs
+</a></li><li class="dropdown-item"><!----> <a href="/basic-docs/atomicdex-api-legacy/rational_number_note.html" class="nav-link">
+  API (Legacy)
+</a></li><li class="dropdown-item"><!----> <a href="/basic-docs/atomicdex-api-20/" class="nav-link">
+  API 2.0 (Master)
+</a></li><li class="dropdown-item"><!----> <a href="/basic-docs/atomicdex-api-20-dev/" class="nav-link router-link-active">
+  API 2.0 (Dev)
+</a></li></ul></div></div><div class="nav-item"><a href="https://komodoplatform.com" target="_blank" rel="noopener noreferrer" class="nav-link external">
+  KomodoPlatform.com
+  <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></div> <a href="https://github.com/komodoplatform/developer-docs" target="_blank" rel="noopener noreferrer" class="repo-link">
+    Github
+    <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></a></nav>  <ul class="sidebar-links"><li><section class="sidebar-group depth-0"><p class="sidebar-heading open"><span>AtomicDEX API 2.0 (Dev)</span> <!----></p> <ul class="sidebar-links sidebar-group-items"><li><a href="/basic-docs/atomicdex-api-20-dev/" aria-current="page" class="sidebar-link">AtomicDEX-API RPC Protocol v2.0 (Dev)</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/enable_bch_with_tokens.html" class="sidebar-link">enable_bch_with_slp_tokens</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/enable_slp.html" class="sidebar-link">enable_slp</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/my_tx_history.html" class="sidebar-link">my_tx_history</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/message_signing.html" class="sidebar-link">Message Signing</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/add_node_to_version_stat.html" class="sidebar-link">add_node_to_version_stat</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/remove_node_from_version_stat.html" class="sidebar-link">remove_node_from_version_stat</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/start_version_stat_collection.html" class="sidebar-link">start_version_stat_collection</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/update_version_stat_collection.html" class="sidebar-link">update_version_stat_collection</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/stop_version_stat_collection.html" class="sidebar-link">stop_version_stat_collection</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/best_orders.html" aria-current="page" class="active sidebar-link">best_orders</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/get_public_key.html" class="sidebar-link">get_public_key</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/get_public_key_hash.html" class="sidebar-link">get_public_key_hash</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/trade_preimage.html" class="sidebar-link">trade_preimage</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/get_raw_transaction.html" class="sidebar-link">get_raw_transaction</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/recreate_swap_data.html" class="sidebar-link">recreate_swap_data</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/stop_simple_market_maker_bot.html" class="sidebar-link">stop_simple_market_maker_bot</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/start_simple_market_maker_bot.html" class="sidebar-link">start_simple_market_maker_bot</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/telegram_alerts.html" class="sidebar-link">telegram_alerts</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/add_delegation.html" class="sidebar-link">add_delegation</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/remove_delegation.html" class="sidebar-link">remove_delegation</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/get_staking_infos.html" class="sidebar-link">get_staking_infos</a></li><li><a href="/basic-docs/atomicdex-api-20-dev/withdraw.html" class="sidebar-link">withdraw</a></li></ul></section></li></ul> </aside> <main class="page"> <div class="theme-default-content content__default"><h1 id="best-orders"><a href="#best-orders" class="header-anchor">#</a> best_orders</h1> <p>The <code>best_orders</code> method returns the best priced trades available on the orderbook. There are two options for the request, either <code>volume</code> or <code>number</code>.
+If request is made by <code>volume</code>, the returned results will show the best prices for trades that can fill the requested volume.
+If request is made by <code>number</code>, the returned results will show a list of the best prices, <code>number</code> pairs long (e.g. top 5 best priced orders).</p> <div class="custom-block tip"><p class="custom-block-title">TIP</p> <p>The response of this method can contain coins that are not activated on the AtomicDEX API instance.
+Activation will be required to proceed with the trade.</p></div> <h4 id="arguments"><a href="#arguments" class="header-anchor">#</a> Arguments</h4> <table><thead><tr><th>Structure</th> <th>Type</th> <th>Description</th></tr></thead> <tbody><tr><td>coin</td> <td>string</td> <td>The ticker of the coin to get best orders</td></tr> <tr><td>action</td> <td>string</td> <td>Whether to <code>buy</code> or <code>sell</code> the selected coin</td></tr> <tr><td>request_by.type</td> <td>string</td> <td>Defines whether requesting by <code>volume</code> or by <code>number</code></td></tr> <tr><td>request_by.value</td> <td>string</td> <td>If <code>request_by.type</code> is <code>volume</code>, the amount of <code>coin</code> user is willing to buy or sell. If <code>request_by.type</code> is <code>number</code>, the number of best price trades to return</td></tr></tbody></table> <h4 id="response"><a href="#response" class="header-anchor">#</a> Response</h4> <table><thead><tr><th>Structure</th> <th>Type</th> <th>Description</th></tr></thead> <tbody><tr><td>result</td> <td>object (map)</td> <td>the <code>ticker -&gt; array of order entries</code> map</td></tr></tbody></table> <p>where order entry has the following structure</p> <table><thead><tr><th>Structure</th> <th>Type</th> <th>Description</th></tr></thead> <tbody><tr><td>coin</td> <td>string</td> <td>the ticker of the coin</td></tr> <tr><td>address</td> <td>string</td> <td>the address offering the trade</td></tr> <tr><td>price</td> <td>string (decimal)</td> <td>the price the user is willing to buy or sell per one unit of the coin from request</td></tr> <tr><td>price_rat</td> <td>rational</td> <td>the price in num-rational crate format</td></tr> <tr><td>price_fraction</td> <td>object (fraction)</td> <td>the price represented as an object</td></tr> <tr><td>maxvolume</td> <td>string (decimal)</td> <td>the maximum amount of <code>base</code> the offer provider is willing to sell</td></tr> <tr><td>max_volume_rat</td> <td>rational</td> <td>the max volume in num-rational crate format</td></tr> <tr><td>max_volume_fraction</td> <td>object (rational)</td> <td>the max volume represented as an object</td></tr> <tr><td>min_volume</td> <td>string (decimal)</td> <td>the minimum amount of <code>base</code> coin the offer provider is willing to sell</td></tr> <tr><td>min_volume_rat</td> <td>rational</td> <td>the min volume in num-rational crate format</td></tr> <tr><td>min_volume_fraction</td> <td>object (rational)</td> <td>the min volume represented as an object</td></tr> <tr><td>pubkey</td> <td>string</td> <td>the pubkey of the offer provider</td></tr> <tr><td>age</td> <td>number</td> <td>the age of the offer (in seconds)</td></tr> <tr><td>zcredits</td> <td>number</td> <td>the zeroconf deposit amount (deprecated)</td></tr> <tr><td>netid</td> <td>number</td> <td>the id of the network on which the request is made (default is <code>0</code>)</td></tr> <tr><td>uuid</td> <td>string</td> <td>the uuid of order</td></tr> <tr><td>is_mine</td> <td>bool</td> <td>whether the order is placed by me</td></tr> <tr><td>base_max_volume</td> <td>string (decimal)</td> <td>the maximum amount of <code>base</code> coin the offer provider is willing to buy or sell</td></tr> <tr><td>base_max_volume_rat</td> <td>rational</td> <td>the <code>base_max_volume</code> in num-rational crate format</td></tr> <tr><td>base_max_volume_fraction</td> <td>object (rational)</td> <td>the <code>base_max_volume</code> represented as an object</td></tr> <tr><td>base_min_volume</td> <td>string (decimal)</td> <td>the minimum amount of <code>base</code> coin the offer provider is willing to buy or sell</td></tr> <tr><td>base_min_volume_rat</td> <td>rational</td> <td>the <code>base_min_volume</code> in num-rational crate format</td></tr> <tr><td>base_min_volume_fraction</td> <td>object (rational)</td> <td>the <code>base_min_volume</code> represented as an object</td></tr> <tr><td>base_confs</td> <td>number</td> <td>the confirmations settings of <code>base</code> coin set by the offer provider</td></tr> <tr><td>base_nota</td> <td>bool</td> <td>the notarisation settings of <code>base</code> coin set by the offer provider</td></tr> <tr><td>rel_max_volume</td> <td>string (decimal)</td> <td>the maximum amount of <code>rel</code> coin the offer provider is willing to buy or sell</td></tr> <tr><td>rel_max_volume_rat</td> <td>rational</td> <td>the <code>rel_max_volume</code> max volume in num-rational crate format</td></tr> <tr><td>rel_max_volume_fraction</td> <td>object (rational)</td> <td>the <code>rel_max_volume</code> max volume represented as an object</td></tr> <tr><td>rel_min_volume</td> <td>string (decimal)</td> <td>the minimum amount of <code>rel</code> coin the offer provider is willing to buy or sell</td></tr> <tr><td>rel_min_volume_rat</td> <td>rational</td> <td>the <code>rel_min_volume</code> in num-rational crate format</td></tr> <tr><td>rel_min_volume_fraction</td> <td>object (rational)</td> <td>the <code>rel_min_volume</code> represented as an object</td></tr> <tr><td>rel_confs</td> <td>number</td> <td>the confirmations settings of <code>rel</code> coin set by the offer provider</td></tr> <tr><td>rel_nota</td> <td>bool</td> <td>the notarisation settings of <code>rel</code> coin set by the offer provider</td></tr> <tr><td>original_tickers</td> <td>list (string)</td> <td>Tickers included in response when <code>orderbook_ticker</code> is configured for the queried coin in <code>coins</code> file</td></tr></tbody></table> <h4 id="examples"><a href="#examples" class="header-anchor">#</a> 📌 Examples</h4> <h4 id="command-by-number"><a href="#command-by-number" class="header-anchor">#</a> Command (by number)</h4> <div class="language-bash extra-class"><pre class="language-bash"><code><span class="token function">curl</span> --url <span class="token string">&quot;http://127.0.0.1:7783&quot;</span> --data <span class="token string">&quot;{
+    <span class="token entity" title="\&quot;">\&quot;</span>userpass<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span><span class="token variable">$userpass</span><span class="token entity" title="\&quot;">\&quot;</span>,
+    <span class="token entity" title="\&quot;">\&quot;</span>method<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>best_orders<span class="token entity" title="\&quot;">\&quot;</span>,
+    <span class="token entity" title="\&quot;">\&quot;</span>mmrpc<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>2.0<span class="token entity" title="\&quot;">\&quot;</span>,
+    <span class="token entity" title="\&quot;">\&quot;</span>params<span class="token entity" title="\&quot;">\&quot;</span>: {
+        <span class="token entity" title="\&quot;">\&quot;</span>coin<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>TKL<span class="token entity" title="\&quot;">\&quot;</span>,
+        <span class="token entity" title="\&quot;">\&quot;</span>action<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>buy<span class="token entity" title="\&quot;">\&quot;</span>,
+        <span class="token entity" title="\&quot;">\&quot;</span>request_by<span class="token entity" title="\&quot;">\&quot;</span>: { 
+              <span class="token entity" title="\&quot;">\&quot;</span>type<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>number<span class="token entity" title="\&quot;">\&quot;</span>,
+              <span class="token entity" title="\&quot;">\&quot;</span>value<span class="token entity" title="\&quot;">\&quot;</span>: 1
+        }
+    }
+}&quot;</span>
+</code></pre></div><div style="margin-top:0.5rem;"><div class="collapsed"><button>Show Response</button> <div style="display:none;"><h4 id="response-by-number-success"><a href="#response-by-number-success" class="header-anchor">#</a> Response (by number - success)</h4> <div class="language-json extra-class"><pre class="language-json"><code><span class="token punctuation">{</span>
+  <span class="token property">&quot;mmrpc&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2.0&quot;</span><span class="token punctuation">,</span>
+  <span class="token property">&quot;result&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">&quot;orders&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      <span class="token property">&quot;MORTY&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+        <span class="token punctuation">{</span>
+          <span class="token property">&quot;coin&quot;</span><span class="token operator">:</span> <span class="token string">&quot;MORTY&quot;</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;address&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;address_type&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Transparent&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;address_data&quot;</span><span class="token operator">:</span> <span class="token string">&quot;RKGn1jkeS7VNLfwY74esW7a8JFfLNj1Yoo&quot;</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;price&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.7&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">7</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">10</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;7&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;pubkey&quot;</span><span class="token operator">:</span> <span class="token string">&quot;03c6a78589e18b482aea046975e6d0acbdea7bf7dbf04d9d5bd67fda917815e3ed&quot;</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;uuid&quot;</span><span class="token operator">:</span> <span class="token string">&quot;785065d4-3d46-44c7-a0d7-402bf6104750&quot;</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;is_mine&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;base_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.9&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">9</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">10</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;9&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;base_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.9&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">9</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">10</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;9&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;rel_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.63&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">63</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">100</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;63&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;rel_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.63&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">63</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">100</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;63&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;conf_settings&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;base_confs&quot;</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;base_nota&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rel_confs&quot;</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rel_nota&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span>
+          <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+      <span class="token punctuation">]</span><span class="token punctuation">,</span>
+      <span class="token property">&quot;ETH&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+        <span class="token punctuation">{</span>
+          <span class="token property">&quot;coin&quot;</span><span class="token operator">:</span> <span class="token string">&quot;ETH&quot;</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;address&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;address_type&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Transparent&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;address_data&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0x4b2d0d6c2c785217457b69b922a2a9cea98f71e9&quot;</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;price&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.8&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">4</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">5</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;4&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;5&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;pubkey&quot;</span><span class="token operator">:</span> <span class="token string">&quot;03c6a78589e18b482aea046975e6d0acbdea7bf7dbf04d9d5bd67fda917815e3ed&quot;</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;uuid&quot;</span><span class="token operator">:</span> <span class="token string">&quot;09628057-a42f-4868-bdb7-b719bc75477e&quot;</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;is_mine&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;base_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.9&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">9</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">10</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;9&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;base_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.00777&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">777</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">100000</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;777&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100000&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;rel_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.72&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">18</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">25</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;18&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;25&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;rel_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.006216&quot;</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">777</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span><span class="token punctuation">,</span>
+              <span class="token punctuation">[</span>
+                <span class="token number">1</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span>
+                  <span class="token number">125000</span>
+                <span class="token punctuation">]</span>
+              <span class="token punctuation">]</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+              <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;777&quot;</span><span class="token punctuation">,</span>
+              <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;125000&quot;</span>
+            <span class="token punctuation">}</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token property">&quot;conf_settings&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;base_confs&quot;</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;base_nota&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rel_confs&quot;</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;rel_nota&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span>
+          <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+      <span class="token punctuation">]</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;original_tickers&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      <span class="token property">&quot;BTC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+        <span class="token string">&quot;BTC-segwit&quot;</span>
+      <span class="token punctuation">]</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">&quot;id&quot;</span><span class="token operator">:</span> <span class="token number">0</span>
+<span class="token punctuation">}</span> 
+</code></pre></div></div></div></div> <h4 id="command-by-volume"><a href="#command-by-volume" class="header-anchor">#</a> Command (by volume)</h4> <div class="language-bash extra-class"><pre class="language-bash"><code><span class="token function">curl</span> --url <span class="token string">&quot;http://127.0.0.1:7783&quot;</span> --data <span class="token string">&quot;{
+    <span class="token entity" title="\&quot;">\&quot;</span>userpass<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span><span class="token variable">$userpass</span><span class="token entity" title="\&quot;">\&quot;</span>,
+    <span class="token entity" title="\&quot;">\&quot;</span>method<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>best_orders<span class="token entity" title="\&quot;">\&quot;</span>,
+    <span class="token entity" title="\&quot;">\&quot;</span>mmrpc<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>2.0<span class="token entity" title="\&quot;">\&quot;</span>,
+    <span class="token entity" title="\&quot;">\&quot;</span>params<span class="token entity" title="\&quot;">\&quot;</span>: {
+        <span class="token entity" title="\&quot;">\&quot;</span>coin<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>BTC<span class="token entity" title="\&quot;">\&quot;</span>,
+        <span class="token entity" title="\&quot;">\&quot;</span>action<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>buy<span class="token entity" title="\&quot;">\&quot;</span>,
+        <span class="token entity" title="\&quot;">\&quot;</span>request_by<span class="token entity" title="\&quot;">\&quot;</span>: { 
+              <span class="token entity" title="\&quot;">\&quot;</span>type<span class="token entity" title="\&quot;">\&quot;</span>: <span class="token entity" title="\&quot;">\&quot;</span>volume<span class="token entity" title="\&quot;">\&quot;</span>,
+              <span class="token entity" title="\&quot;">\&quot;</span>value<span class="token entity" title="\&quot;">\&quot;</span>: 0.01
+        }
+    }
+}&quot;</span>
+</code></pre></div><div style="margin-top:0.5rem;"><div class="collapsed"><button>Show Response</button> <div style="display:none;"><h4 id="response-by-volume-success"><a href="#response-by-volume-success" class="header-anchor">#</a> Response (by volume - success)</h4> <div class="language-json extra-class"><pre class="language-json"><code><span class="token punctuation">{</span>
+    <span class="token property">&quot;mmrpc&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2.0&quot;</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;result&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">&quot;orders&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;DASH&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span>
+                <span class="token property">&quot;coin&quot;</span><span class="token operator">:</span> <span class="token string">&quot;DASH&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;address&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;address_type&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Transparent&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;address_data&quot;</span><span class="token operator">:</span> <span class="token string">&quot;XefPeyw3KQYa5PUJeTMQRhMHQZGVy4YMWa&quot;</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;price&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;3333.333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">10000</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10000&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;3&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;pubkey&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0261eef15cbc141f555aff1aa40fb21de17a0a9e6897eee18c14c6032586b456b3&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;uuid&quot;</span><span class="token operator">:</span> <span class="token string">&quot;b17d7aee-2c0b-4311-935c-8c05e81f3813&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;is_mine&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.097714296984&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">3624352531</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">445948416</span><span class="token punctuation">,</span> <span class="token number">29</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;12214287123&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;125000000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.000002331&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2331</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1000000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2331&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1000000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;325.71432328&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">4071429041</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">12500000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;4071429041&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;12500000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.00777&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">777</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">100000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;777&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;conf_settings&quot;</span><span class="token operator">:</span> <span class="token null keyword">null</span>
+            <span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;LTC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span>
+                <span class="token property">&quot;coin&quot;</span><span class="token operator">:</span> <span class="token string">&quot;LTC&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;address&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;address_type&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Transparent&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;address_data&quot;</span><span class="token operator">:</span> <span class="token string">&quot;LPCW5waySMa3BFZsxi2UrBjFnS464b97WU&quot;</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;price&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10000&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">10000</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10000&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;pubkey&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0261eef15cbc141f555aff1aa40fb21de17a0a9e6897eee18c14c6032586b456b3&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;uuid&quot;</span><span class="token operator">:</span> <span class="token string">&quot;07764da3-bbec-4e50-9711-2baf0f8bf30b&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;is_mine&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.11423436&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2855859</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">25000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2855859&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;25000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.000000777&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">777</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1000000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;777&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1000000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1142.3436&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2855859</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2500</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2855859&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2500&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.00777&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">777</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">100000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;777&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;conf_settings&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;base_confs&quot;</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;base_nota&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rel_confs&quot;</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rel_nota&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;KMD&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span>
+                <span class="token property">&quot;coin&quot;</span><span class="token operator">:</span> <span class="token string">&quot;KMD&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;address&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;address_type&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Transparent&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;address_data&quot;</span><span class="token operator">:</span> <span class="token string">&quot;RDFjuFARxX8YzTEvFk2JfgzhLV9QcPWy5f&quot;</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;price&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;322580.6451612903225806451612903225806451612903225806451612903225806451612903225806451612903225806452&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">10000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">31</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10000000&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;31&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;pubkey&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0261eef15cbc141f555aff1aa40fb21de17a0a9e6897eee18c14c6032586b456b3&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;uuid&quot;</span><span class="token operator">:</span> <span class="token string">&quot;adff2e1d-4514-49ea-a30b-9575711767cd&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;is_mine&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.031&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">31</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;31&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.000000024087&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">24087</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">3567587328</span><span class="token punctuation">,</span> <span class="token number">232</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;24087&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1000000000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10000&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">10000</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;10000&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.00777&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">777</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">100000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;777&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;conf_settings&quot;</span><span class="token operator">:</span> <span class="token null keyword">null</span>
+            <span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;DAI-ERC20&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span>
+                <span class="token property">&quot;coin&quot;</span><span class="token operator">:</span> <span class="token string">&quot;DAI-ERC20&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;address&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;address_type&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Transparent&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;address_data&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0xe5e6d27100474d34cc0f87ee387756395019019c&quot;</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;price&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;33333333.33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">100000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100000000&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;3&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;pubkey&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0261eef15cbc141f555aff1aa40fb21de17a0a9e6897eee18c14c6032586b456b3&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;uuid&quot;</span><span class="token operator">:</span> <span class="token string">&quot;15a47eff-607e-4729-896b-6acb309d5022&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;is_mine&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.1075026242236026&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2258990909</span><span class="token punctuation">,</span> <span class="token number">125149</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">937459712</span><span class="token punctuation">,</span> <span class="token number">1164153</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;537513121118013&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;5000000000000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.0081585&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">16317</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;16317&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;3583420.80745342&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2184652735</span><span class="token punctuation">,</span> <span class="token number">41716</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">50000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;179171040372671&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;50000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;271950&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">271950</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;271950&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;conf_settings&quot;</span><span class="token operator">:</span> <span class="token null keyword">null</span>
+            <span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;NMC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span>
+                <span class="token property">&quot;coin&quot;</span><span class="token operator">:</span> <span class="token string">&quot;NMC&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;address&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;address_type&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Transparent&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;address_data&quot;</span><span class="token operator">:</span> <span class="token string">&quot;MzYv2Nn8H5RYSz8E4PMkngpQJT5ruqWV4N&quot;</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;price&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;80000&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">80000</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;80000&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;pubkey&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0261eef15cbc141f555aff1aa40fb21de17a0a9e6897eee18c14c6032586b456b3&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;uuid&quot;</span><span class="token operator">:</span> <span class="token string">&quot;87e3e99c-481f-46cc-9a64-ccc89ba5e434&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;is_mine&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.025&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">40</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;40&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.000000097125&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">777</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">3705032704</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;777&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;8000000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2000&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2000</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2000&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.00777&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">777</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">100000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;777&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;conf_settings&quot;</span><span class="token operator">:</span> <span class="token null keyword">null</span>
+            <span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;DOGE&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span>
+                <span class="token property">&quot;coin&quot;</span><span class="token operator">:</span> <span class="token string">&quot;DOGE&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;address&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;address_type&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Transparent&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;address_data&quot;</span><span class="token operator">:</span> <span class="token string">&quot;D97eMzDnf7EGTT4KXA2k7vq6TMR7JDpe1D&quot;</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;price&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;20000000&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">20000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;20000000&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;pubkey&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0261eef15cbc141f555aff1aa40fb21de17a0a9e6897eee18c14c6032586b456b3&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;uuid&quot;</span><span class="token operator">:</span> <span class="token string">&quot;14de5083-daee-4d82-bc41-ac809076bf5f&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;is_mine&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.02074779&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2074779</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">100000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2074779&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.00777&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">777</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">100000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;777&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;100000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;414955.8&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2074779</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2074779&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;5&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;155400&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">155400</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;155400&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;conf_settings&quot;</span><span class="token operator">:</span> <span class="token null keyword">null</span>
+            <span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;ETH&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span>
+                <span class="token property">&quot;coin&quot;</span><span class="token operator">:</span> <span class="token string">&quot;ETH&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;address&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;address_type&quot;</span><span class="token operator">:</span> <span class="token string">&quot;Transparent&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;address_data&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0xe5e6d27100474d34cc0f87ee387756395019019c&quot;</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;price&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;400000&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">400000</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;400000&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;pubkey&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0261eef15cbc141f555aff1aa40fb21de17a0a9e6897eee18c14c6032586b456b3&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;uuid&quot;</span><span class="token operator">:</span> <span class="token string">&quot;19220788-3643-4fb2-9445-e13515ef811e&quot;</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;is_mine&quot;</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.11209544&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1401193</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">12500000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;1401193&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;12500000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;base_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;0.0081585&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">16317</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2000000</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;16317&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;2000000&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_max_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;44838.176&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">5604772</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">125</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;5604772&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;125&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;rel_min_volume&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">&quot;decimal&quot;</span><span class="token operator">:</span> <span class="token string">&quot;3263.4&quot;</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;rational&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">16317</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                        <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+                    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+                    <span class="token property">&quot;fraction&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                        <span class="token property">&quot;numer&quot;</span><span class="token operator">:</span> <span class="token string">&quot;16317&quot;</span><span class="token punctuation">,</span>
+                        <span class="token property">&quot;denom&quot;</span><span class="token operator">:</span> <span class="token string">&quot;5&quot;</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">&quot;conf_settings&quot;</span><span class="token operator">:</span> <span class="token null keyword">null</span>
+            <span class="token punctuation">}</span><span class="token punctuation">]</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token property">&quot;original_tickers&quot;</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">&quot;MONA&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;MONA-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;NMC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;NMC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;LTC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;LTC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;PIC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;PIC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;LCC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;LCC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;BSTY&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;BSTY-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;BTC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;BTC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;PPC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;PPC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;GLEEC-OLD&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;GLEEC-OLD-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;LBC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;LBC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;BTE&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;BTE-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;VTC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;VTC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;LTFN&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;LTFN-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;SYS&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;SYS-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;BTX&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;BTX-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;tBTC-TEST&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;tBTC-TEST-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;CDN&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;CDN-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;FTC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;FTC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;GRS&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;GRS-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;RIC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;RIC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;XMY&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;XMY-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;VIA&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;VIA-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;WHIVE&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;WHIVE-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;XEP&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;XEP-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;FJC&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;FJC-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;WCN&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;WCN-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;QTUM&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;QTUM-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;tQTUM&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;tQTUM-segwit&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">&quot;DGB&quot;</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">&quot;DGB-segwit&quot;</span><span class="token punctuation">]</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token property">&quot;id&quot;</span><span class="token operator">:</span> <span class="token null keyword">null</span>
+<span class="token punctuation">}</span>
+</code></pre></div></div></div></div> <div style="margin-top:0.5rem;"><div class="collapsed"><button>Show Response</button> <div style="display:none;"><h4 id="error-responses"><a href="#error-responses" class="header-anchor">#</a> Error Responses</h4> <p><code>InvalidRequest</code> - Invalid type (<code>number</code> value must be integer)
+<code>InvalidRequest</code> - Invalid type (type must be either <code>volume</code> or <code>number</code>, action mut be either <code>buy</code> or <code>sell</code>)
+<code>CoinIsWalletOnly</code> - Wallet only coins can not be traded.
+<code>P2PError</code> - There is a connection problem.</p></div></div></div></div> <footer class="page-edit"><div class="edit-link"><a href="https://github.com/komodoplatform/developer-docs/edit/master/docs/basic-docs/atomicdex-api-20-dev/best_orders.md" target="_blank" rel="noopener noreferrer">Suggest an improvement for this page</a> <span><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg> <span class="sr-only">(opens new window)</span></span></div> <!----></footer> <div class="page-nav"><p class="inner"><span class="prev">
+      ←
+      <a href="/basic-docs/atomicdex-api-20-dev/stop_version_stat_collection.html" class="prev">
+        stop_version_stat_collection
+      </a></span> <span class="next"><a href="/basic-docs/atomicdex-api-20-dev/get_public_key.html">
+        get_public_key
+      </a>
+      →
+    </span></p></div> </main> <!----></div><div class="global-ui"><!----></div></div>
+    <script src="/assets/js/app.af0e840f.js" defer></script><script src="/assets/js/5.ec6def26.js" defer></script><script src="/assets/js/4.b343a309.js" defer></script><script src="/assets/js/67.ab513956.js" defer></script><script src="/assets/js/6.c361e0ae.js" defer></script>
+  </body>
+</html>
